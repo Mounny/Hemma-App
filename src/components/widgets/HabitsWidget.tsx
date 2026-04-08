@@ -63,9 +63,9 @@ export default function HabitsWidget() {
               >
                 <button
                   onClick={() => toggleHabit(habit.id)}
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-all ${
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-all duration-300 ${
                     habit.completed
-                      ? 'bg-blue-500 border-blue-500 text-white'
+                      ? 'bg-blue-500 border-blue-500 text-white animate-check-pop'
                       : 'border-slate-300 dark:border-slate-600 hover:border-blue-400'
                   }`}
                 >

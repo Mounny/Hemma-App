@@ -33,7 +33,7 @@ function getTodayKey(): string {
 
 function saveFastingLog(success: boolean) {
   try {
-    const key = 'factory-reset-fasting-log';
+    const key = 'hemma-fasting-log';
     const existing = JSON.parse(localStorage.getItem(key) || '[]') as FastingLog[];
     const todayKey = getTodayKey();
     const idx = existing.findIndex((l) => l.date === todayKey);
@@ -50,7 +50,7 @@ function saveFastingLog(success: boolean) {
 
 function saveTimerState(state: { isFasting: boolean; fastStartTime: number | null }) {
   try {
-    localStorage.setItem('factory-reset-fasting-timer', JSON.stringify(state));
+    localStorage.setItem('hemma-fasting-timer', JSON.stringify(state));
   } catch {
     // localStorage unavailable
   }
@@ -117,7 +117,7 @@ export const useFastingStore = create<FastingState>((set, get) => ({
 
   loadFromStorage: () => {
     try {
-      const saved = localStorage.getItem('factory-reset-fasting-timer');
+      const saved = localStorage.getItem('hemma-fasting-timer');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed.isFasting && parsed.fastStartTime) {
@@ -141,9 +141,9 @@ export const useFastingStore = create<FastingState>((set, get) => ({
     }
   },
 
-  getDailyLog: (): FastingLog[] => {
+  getDailyLog: () => {
     try {
-      return JSON.parse(localStorage.getItem('factory-reset-fasting-log') || '[]');
+      return JSON.parse(localStorage.getItem('hemma-fasting-log') || '[]');
     } catch {
       return [];
     }

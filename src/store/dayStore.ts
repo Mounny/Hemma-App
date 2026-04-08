@@ -48,7 +48,7 @@ interface DayState {
   loadFromStorage: () => void;
 }
 
-const STORAGE_KEY = 'factory-reset-current-day';
+const STORAGE_KEY = 'hemma-current-day';
 
 export const useDayStore = create<DayState>((set, get) => ({
   currentDay: 1,

@@ -19,7 +19,7 @@ interface ChecklistState {
   getHistory: () => ChecklistDay[];
 }
 
-const STORAGE_KEY = 'factory-reset-checklist';
+const STORAGE_KEY = 'hemma-checklist';
 
 function getTodayKey(): string {
   return new Date().toISOString().split('T')[0];

@@ -3,13 +3,14 @@
 import { useState } from 'react';
 
 const STORAGE_KEYS = [
-  'factory-reset-current-day',
-  'factory-reset-fasting-log',
-  'factory-reset-checklist',
-  'factory-reset-activity',
-  'factory-reset-transformation',
-  'factory-reset-symptoms',
-  'factory-reset-fasting-timer',
+  'hemma-current-day',
+  'hemma-fasting-log',
+  'hemma-checklist',
+  'hemma-activity',
+  'hemma-transformation',
+  'hemma-symptoms',
+  'hemma-fasting-timer',
+  'hemma-habits',
 ];
 
 export default function SettingsPage() {
@@ -26,10 +27,10 @@ export default function SettingsPage() {
       if (!raw) return;
 
       try {
-        if (key === 'factory-reset-current-day') {
+        if (key === 'hemma-current-day') {
           // Special case for single primitive
           csv += `CurrentDay,,${raw}\n`;
-        } else if (key === 'factory-reset-fasting-timer') {
+        } else if (key === 'hemma-fasting-timer') {
           // Special case for active timer object
           csv += `ActiveTimer,,${raw}\n`;
         } else {
@@ -53,7 +54,7 @@ export default function SettingsPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `factory_reset_health_data_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `hemma_health_data_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -116,15 +117,15 @@ export default function SettingsPage() {
                 </svg>
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-red-700">Delete All Data</h3>
-                <p className="mt-1 text-xs text-red-500/80">
+                <h3 className="font-semibold text-red-700">Reset HemmApp</h3>
+                <p className="text-xs text-red-500/80">
                   This completely resets your 180-day progress. All fasts, symptoms, and settings will be permanently erased.
                 </p>
                 <button
                   onClick={() => setShowModal(true)}
                   className="mt-4 rounded-xl bg-red-500/10 px-5 py-2 text-sm font-semibold text-red-600 transition-colors hover:bg-red-500/20 active:scale-95"
                 >
-                  Factory Reset App
+                  Reset My Protocol
                 </button>
               </div>
             </div>
